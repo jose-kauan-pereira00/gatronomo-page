@@ -1,7 +1,7 @@
 import { Mongo } from '../database/mongo.js';
 import { ObjectId } from 'mongodb';
 
-const collectionName = 'plate';
+const collectionName = 'plates';
 
 export default class PlateDataAcess {
     async getPlates() {
