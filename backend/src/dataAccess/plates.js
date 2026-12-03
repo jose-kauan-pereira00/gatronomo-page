@@ -22,6 +22,12 @@ export default class plateDataAcess {
         return result;
     }
 
+    async addPlate(plateData) {
+        const result = await Mongo.db
+            .collection(collectionName)
+            .insertOne(plateData);
+    }
+
     async deletePlate(plateID) {
         const result = await Mongo.db
             .collection(collectionName)
