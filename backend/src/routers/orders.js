@@ -1,40 +1,33 @@
 import express from 'express';
-import PlatesControllers from '../controllers/plates.js';
+import OrdersControllers from '../controllers/orders.js';
 
-const platesRouter = express.Router();
-const platesControllers = new PlatesControllers();
+const ordersRouter = express.Router();
+const ordersControllers = new OrdersControllers();
 
-platesRouter.get('/', async (req, res) => {
-    const { success, statusCode, body } = await platesControllers.getPlates();
-
-    res.status(statusCode).send({ success, statusCode, body });
-});
-
-platesRouter.get('/availables', async (req, res) => {
-    const { success, statusCode, body } =
-        await platesControllers.getAvailablePlates();
+ordersRouter.get('/', async (req, res) => {
+    const { success, statusCode, body } = await ordersControllers.getOrders();
 
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-platesRouter.delete('/:id', async (req, res) => {
-    const { success, statusCode, body } = await platesControllers.deletePlate(
+ordersRouter.delete('/:id', async (req, res) => {
+    const { success, statusCode, body } = await ordersControllers.deleteOrder(
         req.params.id,
     );
 
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-platesRouter.post('/', async (req, res) => {
-    const { success, statusCode, body } = await platesControllers.addPlate(
+ordersRouter.post('/', async (req, res) => {
+    const { success, statusCode, body } = await ordersControllers.addOrder(
         req.body,
     );
 
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-platesRouter.put('/:id', async (req, res) => {
-    const { success, statusCode, body } = await platesControllers.updatePlate(
+ordersRouter.put('/:id', async (req, res) => {
+    const { success, statusCode, body } = await ordersControllers.updateOrder(
         req.params.id,
         req.body,
     );
@@ -42,4 +35,4 @@ platesRouter.put('/:id', async (req, res) => {
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-export default platesRouter;
+export default ordersRouter;
