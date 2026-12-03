@@ -1,7 +1,8 @@
 import express from 'express';
+import PlatesControllers from '../controllers/plates.js';
 
 const usersRouter = express.Router();
-const usersControllers = new UsersControllers();
+const usersControllers = new PlatesControllers();
 
 usersRouter.get('/', async (req, res) => {
     const { success, statusCode, body } = await usersControllers.getUsers();
