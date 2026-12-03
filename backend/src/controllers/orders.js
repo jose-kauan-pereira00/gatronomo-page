@@ -1,50 +1,50 @@
-import PlateDataAcess from '../dataAccess/plates.js';
+import OrderDataAcess from '../dataAccess/orders.js';
 import { ok, serverError } from '../helpers/httpResponse.js';
 
-export default class PlatesControllers {
+export default class OrdersControllers {
     constructor() {
-        this.dataAccess = new PlateDataAcess();
+        this.dataAccess = new OrderDataAcess();
     }
 
-    async getPlates() {
+    async getOrders() {
         try {
-            const plates = await this.dataAccess.getPlates();
+            const plates = await this.dataAccess.getOrders();
             return ok(plates);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async getAvailablePlates() {
+    async getAvailableOrders() {
         try {
-            const plates = await this.dataAccess.getAvaliblePlates();
+            const plates = await this.dataAccess.getAvalibleOrders();
             return ok(plates);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async deletePlate(plateId) {
+    async deleteOrder(plateId) {
         try {
-            const result = await this.dataAccess.deletePlate(plateId);
+            const result = await this.dataAccess.deleteOrder(plateId);
             return ok(result);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async addPlate(plateData) {
+    async addOrder(plateData) {
         try {
-            const result = await this.dataAccess.addPlate(plateData);
+            const result = await this.dataAccess.addOrder(plateData);
             return ok(result);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async updatePlate(plateId, plateData) {
+    async updateOrder(plateId, plateData) {
         try {
-            const result = await this.dataAccess.updatePlate(
+            const result = await this.dataAccess.updateOrder(
                 plateId,
                 plateData,
             );
