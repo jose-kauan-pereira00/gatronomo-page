@@ -28,7 +28,10 @@ export default class OrderDataAcess {
             throw new Error('Order Cannot be Iserted');
         }
 
-        
+        items.map((item) => {
+            item.plateId = new ObjectId(item.plateId);
+            item.orderId = new ObjectId(item.orderId);
+        });
 
         const result = await Mongo.db
             .collection('orderItems')
