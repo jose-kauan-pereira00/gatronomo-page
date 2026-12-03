@@ -16,7 +16,7 @@ export default class plateDataAcess {
     async getAvaliblePlates() {
         const result = await Mongo.db
             .collection(collectionName)
-            .find()
+            .find({ available: true })
             .toArray();
 
         return result;
@@ -26,6 +26,8 @@ export default class plateDataAcess {
         const result = await Mongo.db
             .collection(collectionName)
             .insertOne(plateData);
+
+        return result;
     }
 
     async deletePlate(plateID) {
