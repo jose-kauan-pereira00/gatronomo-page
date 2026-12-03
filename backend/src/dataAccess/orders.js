@@ -9,11 +9,36 @@ export default class OrderDataAcess {
             .collection(collectionName)
             .aggregate([
                 {
-                    Slookup: {
-                        from: 'ordersItems',
+                    $lookup: {
+                        from: 'orderItems',
                         localField: '_id',
-                        foreingField: 'orderId',
+                        foreignField: 'orderId',
                         as: 'orderItems',
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'users',
+                        localField: 'userId',
+                        foreignField: '_id',
+                        as: 'userDetails',
+                    },
+                },
+                {
+                    $project: {
+                        'userDetails.password': 0,
+                        'userDetails.salt': 0,
+                    },
+                },
+                {
+                    $unwind: '$orderItems',
+                },
+                {
+                    $lookup: {
+                        from: 'plates',
+                        localField: 'orderItems.plateId',
+                        foreignField: '_id',
+                        as: 'orderItems.itemDetails',
                     },
                 },
             ])
