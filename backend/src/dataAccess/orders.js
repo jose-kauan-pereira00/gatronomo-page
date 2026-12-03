@@ -13,11 +13,26 @@ export default class OrderDataAcess {
         return result;
     }
 
-
     async addOrder(orderData) {
-        const result = await Mongo.db
+        const { items, ...orderDataRest } = orderData;
+
+        orderDataRest.createdAt = new Date();
+        orderDataRest.pickupStatus = 'Pending';
+        orderDataRest.userId = new ObjectId(orderDataRest.userId);
+
+        const newOrder = await Mongo.db
             .collection(collectionName)
-            .insertOne(orderData);
+            .insertOne(orderDataRest);
+
+        if (!newOrder.insertedId) {
+            throw new Error('Order Cannot be Iserted');
+        }
+
+        
+
+        const result = await Mongo.db
+            .collection('orderItems')
+            .insertMany(items);
 
         return result;
     }

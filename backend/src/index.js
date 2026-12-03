@@ -5,6 +5,7 @@ import { config } from 'dotenv';
 import authRouter from './auth/auth.js';
 import usersRouter from './routers/users.js';
 import platesRouter from './routers/plates.js';
+import ordersRouter from './routers/orders.js';
 
 config();
 
@@ -34,6 +35,7 @@ async function main(params) {
     app.use('/auth', authRouter);
     app.use('/users', usersRouter);
     app.use('/plates', platesRouter);
+    app.use('/orders', ordersRouter);
 
     app.listen(port, () => {
         console.log(`Server Running on: http://${hostName}:${port}`);
