@@ -7,7 +7,16 @@ export default class OrderDataAcess {
     async getOrders() {
         const result = await Mongo.db
             .collection(collectionName)
-            .find()
+            .aggregate([
+                {
+                    Slookup: {
+                        from: 'ordersItems',
+                        localField: '_id',
+                        foreingField: 'orderId',
+                        as: 'orderItems',
+                    },
+                },
+            ])
             .toArray();
 
         return result;
@@ -30,7 +39,7 @@ export default class OrderDataAcess {
 
         items.map((item) => {
             item.plateId = new ObjectId(item.plateId);
-            item.orderId = new ObjectId(item.orderId);
+            item.orderId = new ObjectId(newOrder.insertedId);
         });
 
         const result = await Mongo.db
