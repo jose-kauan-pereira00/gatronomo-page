@@ -4,7 +4,7 @@ import { ObjectId } from 'mongodb';
 const collectionName = 'plate';
 
 export default class plateDataAcess {
-    async getplate() {
+    async getPlates() {
         const result = await Mongo.db
             .collection(collectionName)
             .find()
@@ -13,7 +13,16 @@ export default class plateDataAcess {
         return result;
     }
 
-    async deleteplate(plateID) {
+    async getAvaliblePlates() {
+        const result = await Mongo.db
+            .collection(collectionName)
+            .find()
+            .toArray();
+
+        return result;
+    }
+
+    async deletePlate(plateID) {
         const result = await Mongo.db
             .collection(collectionName)
             .findOneAndDelete({ _id: new ObjectId(plateID) });
@@ -21,7 +30,7 @@ export default class plateDataAcess {
         return result;
     }
 
-    async updateplate(plateID, plateData) {
+    async updatePlate(plateID, plateData) {
         const result = await Mongo.db
             .collection(collectionName)
             .findOneAndUpdate(
