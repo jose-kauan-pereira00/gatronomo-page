@@ -1,9 +1,9 @@
-import UsersDataAccess from '../dataAccess/users.js';
+import PlateDataAcess from '../dataAccess/plates.js';
 import { ok, serverError } from '../helpers/httpResponse.js';
 
 export default class UsersControllers {
     constructor() {
-        this.dataAccess = new UsersDataAccess();
+        this.dataAccess = new PlateDataAcess();
     }
 
     async getUsers() {

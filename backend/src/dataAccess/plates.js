@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb';
 
 const collectionName = 'plate';
 
-export default class plateDataAcess {
+export default class PlateDataAcess {
     async getPlates() {
         const result = await Mongo.db
             .collection(collectionName)
