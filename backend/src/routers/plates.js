@@ -1,25 +1,25 @@
 import express from 'express';
 import PlatesControllers from '../controllers/plates.js';
 
-const usersRouter = express.Router();
-const usersControllers = new PlatesControllers();
+const platesRouter = express.Router();
+const platesControllers = new PlatesControllers();
 
-usersRouter.get('/', async (req, res) => {
-    const { success, statusCode, body } = await usersControllers.getUsers();
+platesRouter.get('/', async (req, res) => {
+    const { success, statusCode, body } = await platesControllers.getPlates();
 
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-usersRouter.delete('/:id', async (req, res) => {
-    const { success, statusCode, body } = await usersControllers.deleteUser(
+platesRouter.delete('/:id', async (req, res) => {
+    const { success, statusCode, body } = await platesControllers.deleteUser(
         req.params.id,
     );
 
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-usersRouter.put('/:id', async (req, res) => {
-    const { success, statusCode, body } = await usersControllers.updateUser(
+platesRouter.put('/:id', async (req, res) => {
+    const { success, statusCode, body } = await platesControllers.updateUser(
         req.params.id,
         req.body,
     );
@@ -27,4 +27,4 @@ usersRouter.put('/:id', async (req, res) => {
     res.status(statusCode).send({ success, statusCode, body });
 });
 
-export default usersRouter;
+export default platesRouter;
