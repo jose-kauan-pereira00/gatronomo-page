@@ -8,45 +8,36 @@ export default class OrdersControllers {
 
     async getOrders() {
         try {
-            const plates = await this.dataAccess.getOrders();
-            return ok(plates);
+            const orders = await this.dataAccess.getOrders();
+            return ok(orders);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async getAvailableOrders() {
+    async deleteOrder(orderId) {
         try {
-            const plates = await this.dataAccess.getAvalibleOrders();
-            return ok(plates);
-        } catch (err) {
-            return serverError(err);
-        }
-    }
-
-    async deleteOrder(plateId) {
-        try {
-            const result = await this.dataAccess.deleteOrder(plateId);
+            const result = await this.dataAccess.deleteOrder(orderId);
             return ok(result);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async addOrder(plateData) {
+    async addOrder(orderData) {
         try {
-            const result = await this.dataAccess.addOrder(plateData);
+            const result = await this.dataAccess.addOrder(orderData);
             return ok(result);
         } catch (err) {
             return serverError(err);
         }
     }
 
-    async updateOrder(plateId, plateData) {
+    async updateOrder(orderId, orderData) {
         try {
             const result = await this.dataAccess.updateOrder(
-                plateId,
-                plateData,
+                orderId,
+                orderData,
             );
             return ok(result);
         } catch (err) {
