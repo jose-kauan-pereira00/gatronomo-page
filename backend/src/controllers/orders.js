@@ -15,6 +15,15 @@ export default class OrdersControllers {
         }
     }
 
+    async getOrdersByUserId(userId) {
+        try {
+            const orders = await this.dataAccess.getOrdersByUserId(userId);
+            return ok(orders);
+        } catch (err) {
+            return serverError(err);
+        }
+    }
+
     async deleteOrder(orderId) {
         try {
             const result = await this.dataAccess.deleteOrder(orderId);
