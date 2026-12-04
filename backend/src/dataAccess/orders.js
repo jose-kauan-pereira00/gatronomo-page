@@ -41,6 +41,15 @@ export default class OrderDataAcess {
                         as: 'orderItems.itemDetails',
                     },
                 },
+                {
+                    $group: {
+                        _id: '$_id',
+                        userDetails: { $first: '$userDetails' },
+                        orderItems: { $push: '$orderItems' },
+                        pickupStatus: { $first: '$pickupStatus' },
+                        pickupTime: { $first: '$pickupTime' },
+                    },
+                },
             ])
             .toArray();
 
