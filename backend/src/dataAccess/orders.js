@@ -75,9 +75,18 @@ export default class OrderDataAcess {
     }
 
     async deleteOrder(orderID) {
-        const result = await Mongo.db
+        const itemsToDelete = await Mongo.db
+            .collection('orderItems')
+            .deleteMany({ orderId: new ObjectId(orderID) });
+
+        const orderToDelete = await Mongo.db
             .collection(collectionName)
             .findOneAndDelete({ _id: new ObjectId(orderID) });
+
+        const result = {
+            itemsToDelete,
+            orderToDelete,
+        };
 
         return result;
     }
